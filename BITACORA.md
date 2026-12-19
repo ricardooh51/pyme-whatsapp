@@ -21,3 +21,20 @@ icardooh51/pyme-whatsapp).
 - **Impacto en inventario (`Calzado_Duradero`):**
   - `Stock Reservado` solo aumenta cuando el cliente confirma su pedido (recolección o punto acordado).
   - Al concretarse el pago/entrega, se descuenta de `Cantidad` y se libera `Stock Reservado`.
+
+  ## Mensajes automáticos — WhatsApp Business (Calzado Duradero)
+
+### Mensaje de bienvenida
+> ¡Hola! Bienvenido a **Calzado Duradero** 👟. Contamos con tenis seleccionados (modelos de León, Gto.) con recolección o punto acordado en pedidos menores a 6 pares.
+> Responde con un número para ayudarte más rápido:
+> **1.** Ver catálogo y precios
+> **2.** Hacer un pedido / cotizar
+> **3.** Recolección o hablar con un asesor
+
+### Mensaje de ausencia (fuera de horario)
+> Gracias por escribir a **Calzado Duradero**. En este momento no estamos conectados, pero en cuanto regresemos revisamos disponibilidad en nuestro inventario (`Calzado_Duradero`).
+> Si ya sabes qué buscas, déjanos:
+> - Modelo y color
+> - Talla México (cm)
+> - Cantidad de pares
+> - Si prefieres recolección en **1 CDA de Benito Juárez Mz. 1 Lt 3, San Lorenzo, Chimalhuacán, CP 56340, Estado de México** o punto acordado *(en pedidos de menos de 6 pares no cotizamos envío por paquetería en automático; si buscas envío, te atendemos con un asesor)*.
