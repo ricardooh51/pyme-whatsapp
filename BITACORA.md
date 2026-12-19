@@ -1,4 +1,4 @@
-﻿# Bitácora - pyme-whatsapp (Calzado Duradero)
+# Bitácora - pyme-whatsapp (Calzado Duradero)
 
 ## Día 1 - Arranque limpio y diagnóstico de inventario
 - **Objetivo:** Iniciar de cero el proyecto pyme-whatsapp enfocado en la operación real de **Calzado Duradero** (reventa de tenis desde León, Gto.).
@@ -38,3 +38,49 @@ icardooh51/pyme-whatsapp).
 > - Talla México (cm)
 > - Cantidad de pares
 > - Si prefieres recolección en **1 CDA de Benito Juárez Mz. 1 Lt 3, San Lorenzo, Chimalhuacán, CP 56340, Estado de México** o punto acordado *(en pedidos de menos de 6 pares no cotizamos envío por paquetería en automático; si buscas envío, te atendemos con un asesor)*.
+
+## Avance de sesión — Arquitectura de reservas, Apps Script y WhatsApp Business (18 dic 2026)
+
+### Decisiones operativas cerradas
+- **Separación de canales:** Se adquirirá un chip nuevo exclusivo para **WhatsApp Business** para no mezclar pedidos con chats personales.
+- **Plantilla operativa lista:** Se creó el documento `Plantilla_WhatsApp_Business_Calzado_Duradero.docx` con bienvenida, ausencia, 6 respuestas rápidas (`/`), etiquetas y fichas de los 3 modelos (`0001_NOVA_TR_ADIDAS`, `0002_RUNNING_ADIDAS`, `0003_PUMA_PET`).
+- **Reparto de roles (anti-cuello de botella):**
+  - **Sistema (HTML + Apps Script):** Actúa como vigilante de fila con `LockService`, reserva en `Stock Reservado`, crea folios en `Pedidos` (`PENDIENTE`) y libera apartados vencidos automáticamente tras 2 horas.
+  - **Gestor humano (WhatsApp + Sheets):** Valida al cliente real, acuerda recolección/punto de entrega, cobra y solo entonces descuenta `Cantidad` y libera `Stock Reservado`.
+
+### Estructura técnica completada
+- **Google Sheet (`Calzado_Duradero`):**
+  - Pestaña `Inventario` (foto actual de 13 pares con `Stock Reservado` y `Stock Disponible`).
+  - Pestaña `Pedidos` (registro histórico y cuentas por cobrar con 11 columnas: `Folio` a `Notas`).
+- **Google Apps Script (`Calzado_Duradero_API`):**
+  - Funciones `doPost(e)` (con `LockService` y regla de `< 6` pares → `ESCALAR_ENVIO` si piden envío) y `liberarVencidos()` implementadas.
+  - Publicado como **Aplicación web (Versión 1)**.
+  - Activador basado en el tiempo configurado para ejecutar `liberarVencidos` **cada 15 minutos**.
+  - *Nota:* La URL `/exec` de la Web App se guarda fuera de Git (en Notion/notas seguras).
+
+### Pendientes para la próxima sesión
+- Ejecutar primera prueba con pedido ficticio (`TEST-001`) para validar `Inventario` y `Pedidos` en vivo.
+- Construir el escaparate web gratuito en **GitHub Pages** dentro de `pyme-whatsapp`.
+
+## Avance de sesión — Arquitectura de reservas, Apps Script y WhatsApp Business (18 dic 2026)
+
+### Decisiones operativas cerradas
+- **Separación de canales:** Se adquirirá un chip nuevo exclusivo para **WhatsApp Business** para no mezclar pedidos con chats personales.
+- **Plantilla operativa lista:** Se creó el documento `Plantilla_WhatsApp_Business_Calzado_Duradero.docx` con bienvenida, ausencia, 6 respuestas rápidas (`/`), etiquetas y fichas de los 3 modelos (`0001_NOVA_TR_ADIDAS`, `0002_RUNNING_ADIDAS`, `0003_PUMA_PET`).
+- **Reparto de roles (anti-cuello de botella):**
+  - **Sistema (HTML + Apps Script):** Actúa como vigilante de fila con `LockService`, reserva en `Stock Reservado`, crea folios en `Pedidos` (`PENDIENTE`) y libera apartados vencidos automáticamente tras 2 horas.
+  - **Gestor humano (WhatsApp + Sheets):** Valida al cliente real, acuerda recolección/punto de entrega, cobra y solo entonces descuenta `Cantidad` y libera `Stock Reservado`.
+
+### Estructura técnica completada
+- **Google Sheet (`Calzado_Duradero`):**
+  - Pestaña `Inventario` (foto actual de 13 pares con `Stock Reservado` y `Stock Disponible`).
+  - Pestaña `Pedidos` (registro histórico y cuentas por cobrar con 11 columnas: `Folio` a `Notas`).
+- **Google Apps Script (`Calzado_Duradero_API`):**
+  - Funciones `doPost(e)` (con `LockService` y regla de `< 6` pares → `ESCALAR_ENVIO` si piden envío) y `liberarVencidos()` implementadas.
+  - Publicado como **Aplicación web (Versión 1)**.
+  - Activador basado en el tiempo configurado para ejecutar `liberarVencidos` **cada 15 minutos**.
+  - *Nota:* La URL `/exec` de la Web App se guarda fuera de Git (en Notion/notas seguras).
+
+### Pendientes para la próxima sesión
+- Ejecutar primera prueba con pedido ficticio (`TEST-001`) para validar `Inventario` y `Pedidos` en vivo.
+- Construir el escaparate web gratuito en **GitHub Pages** dentro de `pyme-whatsapp`.
