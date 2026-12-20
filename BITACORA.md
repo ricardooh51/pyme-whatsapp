@@ -84,3 +84,14 @@ icardooh51/pyme-whatsapp).
 ### Pendientes para la próxima sesión
 - Ejecutar primera prueba con pedido ficticio (`TEST-001`) para validar `Inventario` y `Pedidos` en vivo.
 - Construir el escaparate web gratuito en **GitHub Pages** dentro de `pyme-whatsapp`.
+
+## 2026-12-19 — Cierre de pruebas API (`Calzado_Duradero_API`) y activador
+
+- **Pruebas ejecutadas (`prueba_test_001.py`):**
+  - `TEST-001` (`0001_NOVA_TR_ADIDAS_PLT-NG_275`): se validó escritura en `Pedidos` (11 columnas), cálculo de precio/total y reserva en `Stock Reservado` (`H`).
+  - Detección y corrección de fórmula en `Inventario`: `Stock Disponible` (`I`) quedó alineada a `Cantidad - Stock Reservado` (`=E-H`), evidenciando el `-5` al pedir 6 pares sobre 1 físico y activando el bloqueo `{"ok":false,"mensaje":"Lo sentimos, este par ya no tiene existencia disponible."}`.
+  - `PED-002` (`cantidad: 1`, `modalidad: "ENVIO"`): confirmó respuesta `ok: true`, total `300` y regla `ESCALAR_ENVIO`.
+  - Liberación por vencimiento: tras corregir el error de captura en `Vence_En` (`C`), `liberarVencidos` cambió el estado a `VENCIDO` y regresó el stock a `1` disponible / `0` reservado.
+- **Activador automático:** se ajustó el trigger de `liberarVencidos` en Apps Script de 15 a **cada 10 minutos**.
+- **Estudio del día:** se escuchó audio de apoyo para reforzar el criterio del sistema.
+- **Pendiente para la siguiente sesión:** commit/push en Git (`ricardooh51`) y creación de `docs/catalogo.json` + `docs/index.html` para el escaparate en GitHub Pages.
