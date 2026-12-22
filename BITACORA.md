@@ -95,3 +95,15 @@ icardooh51/pyme-whatsapp).
 - **Activador automático:** se ajustó el trigger de `liberarVencidos` en Apps Script de 15 a **cada 10 minutos**.
 - **Estudio del día:** se escuchó audio de apoyo para reforzar el criterio del sistema.
 - **Pendiente para la siguiente sesión:** commit/push en Git (`ricardooh51`) y creación de `docs/catalogo.json` + `docs/index.html` para el escaparate en GitHub Pages.
+
+## Cierre de validación — 2026-12-21 (`pyme-whatsapp`)
+- **Repo / Rama:** `main` sincronizada con `origin/main` en `867a79f` (árbol limpio).
+- **Escaparate:** `docs/index.html` (`WA_PHONE = 525551975231`, cierre `)` en plantilla) y `docs/catalogo.json` (UTF-8 sin BOM, 1 SKU: `0001_NOVA_TR_ADIDAS_PLT-NG_275`).
+- **GitHub Pages:** verificado en `https://ricardooh51.github.io/pyme-whatsapp/`.
+- **Integración `(venv)` -> `Calzado_Duradero`:** prueba con `CALZADO_EXEC_URL` confirmada en `Pedidos` (`ESCALAR_ENVIO`, `PENDIENTE`, cantidad 1, total 300) e `Inventario` (`0001_NOVA_TR_ADIDAS_PLT-NG_275`).
+- **Nota:** cuaderno/curso de audios descartado del alcance del proyecto.
+
+- **Pruebas de ciclo (2026-12-21):**
+  - Rechazo sin stock (qty 3): HTTP 200, `ok: false`.
+  - Expiración/liberación: stock de `0001_NOVA_TR_ADIDAS_PLT-NG_275` restaurado.
+  - Re-reserva: `PED-002` (`ESCALAR_ENVIO`, `PENDIENTE`, vencimiento +2h).

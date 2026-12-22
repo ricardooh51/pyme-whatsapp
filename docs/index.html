@@ -12,7 +12,10 @@
         const a = document.createElement("a");
         a.href = `https://wa.me/${WA_PHONE}?text=${msg}`;
         a.textContent = `${item.sku} - $${item.precio} (WhatsApp)`;
-        root.appendChild(a);
+        const wrap = document.createElement("div");
+wrap.style.marginBottom = "10px";
+wrap.appendChild(a);
+root.appendChild(wrap);
       });
     });
   </script>
