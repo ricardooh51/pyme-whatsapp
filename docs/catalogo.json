@@ -1,0 +1,11 @@
+﻿[
+  {
+    "sku": "0001_NOVA_TR_ADIDAS_PLT-NG_275",
+    "modelo": "NOVA TR",
+    "marca": "ADIDAS",
+    "color": "PLT-NG",
+    "talla": 27.5,
+    "precio": 300,
+    "disponible": true
+  }
+]

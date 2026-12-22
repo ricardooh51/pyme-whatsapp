@@ -1,0 +1,20 @@
+﻿<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Calzado Duradero</title></head>
+<body>
+  <main id="catalogo"></main>
+  <script>
+    const WA_PHONE = "TU_NUMERO_E164";
+    fetch("./catalogo.json").then(r => r.json()).then(items => {
+      const root = document.getElementById("catalogo");
+      items.forEach(item => {
+        const msg = encodeURIComponent(`Hola, quiero pedir ${item.sku} (${item.modelo} talla ${item.talla})`);
+        const a = document.createElement("a");
+        a.href = `https://wa.me/${WA_PHONE}?text=${msg}`;
+        a.textContent = `${item.sku} - $${item.precio} (WhatsApp)`;
+        root.appendChild(a);
+      });
+    });
+  </script>
+</body>
+</html>
