@@ -107,3 +107,4 @@ icardooh51/pyme-whatsapp).
   - Rechazo sin stock (qty 3): HTTP 200, `ok: false`.
   - Expiración/liberación: stock de `0001_NOVA_TR_ADIDAS_PLT-NG_275` restaurado.
   - Re-reserva: `PED-002` (`ESCALAR_ENVIO`, `PENDIENTE`, vencimiento +2h).
+  - Catálogo ampliado (`22c4a29`): `docs/catalogo.json` con `0001_NOVA_TR_ADIDAS_PLT-NG_275` y `0001_NOVA_TR_ADIDAS_PLT-NG_270` (esquema homogéneo, UTF-8 sin BOM).

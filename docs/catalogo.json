@@ -1,20 +1,132 @@
 [
   {
-    "sku": "0001_NOVA_TR_ADIDAS_PLT-NG_275",
-    "modelo": "NOVA TR",
-    "marca": "ADIDAS",
-    "color": "PLT-NG",
-    "talla": 27.5,
-    "precio": 300,
-    "disponible": true
+    "sku": "0001_NOVA_TR_ADIDAS",
+    "modelo": "Adidas",
+    "color": "PLT / NG",
+    "talla mexico [cm]": "25.5",
+    "cantidad": "1",
+    "precio": 300.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
   },
   {
-    "sku": "0001_NOVA_TR_ADIDAS_PLT-NG_270",
-    "modelo": "NOVA TR",
-    "marca": "ADIDAS",
-    "color": "PLT-NG",
-    "talla": 27.0,
-    "precio": 300,
-    "disponible": true
+    "sku": "0001_NOVA_TR_ADIDAS",
+    "modelo": "Adidas",
+    "color": "PLT / NG",
+    "talla mexico [cm]": "26.0",
+    "cantidad": "1",
+    "precio": 300.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0001_NOVA_TR_ADIDAS",
+    "modelo": "Adidas",
+    "color": "PLT / NG",
+    "talla mexico [cm]": "26.5",
+    "cantidad": "1",
+    "precio": 300.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0001_NOVA_TR_ADIDAS",
+    "modelo": "Adidas",
+    "color": "PLT / NG",
+    "talla mexico [cm]": "27.0",
+    "cantidad": "1",
+    "precio": 300.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0001_NOVA_TR_ADIDAS",
+    "modelo": "Adidas",
+    "color": "PLT / NG",
+    "talla mexico [cm]": "27.5",
+    "cantidad": "1",
+    "precio": 300.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0001_NOVA_TR_ADIDAS",
+    "modelo": "Adidas",
+    "color": "PLT / NG",
+    "talla mexico [cm]": "28.5",
+    "cantidad": "1",
+    "precio": 300.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0002_RUNNING_ADIDAS",
+    "modelo": "Adidas",
+    "color": "BCO",
+    "talla mexico [cm]": "23.5",
+    "cantidad": "1",
+    "precio": 410.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0002_RUNNING_ADIDAS",
+    "modelo": "Adidas",
+    "color": "BCO",
+    "talla mexico [cm]": "24.0",
+    "cantidad": "1",
+    "precio": 410.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0002_RUNNING_ADIDAS",
+    "modelo": "Adidas",
+    "color": "BCO",
+    "talla mexico [cm]": "24.5",
+    "cantidad": "1",
+    "precio": 410.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0002_RUNNING_ADIDAS",
+    "modelo": "Adidas",
+    "color": "BCO",
+    "talla mexico [cm]": "25.5",
+    "cantidad": "1",
+    "precio": 410.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0003_PUMA_PET",
+    "modelo": "Puma",
+    "color": "BCO",
+    "talla mexico [cm]": "25.0",
+    "cantidad": "1",
+    "precio": 500.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0003_PUMA_PET",
+    "modelo": "Puma",
+    "color": "BCO",
+    "talla mexico [cm]": "26.0",
+    "cantidad": "1",
+    "precio": 500.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
+  },
+  {
+    "sku": "0003_PUMA_PET",
+    "modelo": "Puma",
+    "color": "BCO",
+    "talla mexico [cm]": "27.0",
+    "cantidad": "1",
+    "precio": 500.0,
+    "stock reservado": "0",
+    "stock disponible": "1"
   }
 ]
