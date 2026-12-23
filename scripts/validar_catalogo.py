@@ -1,126 +1,68 @@
-from __future__ import annotations
-
 import json
 import sys
 from pathlib import Path
 
-RUTA_CATALOGO = Path("docs/catalogo.json")
-CAMPOS_REQUERIDOS = {"sku"}
+FORBIDDEN_KEYS = {"stock_reservado", "stock_disponible", "reservado", "disponible"}
 
-
-def _nombre_tipo(tipo: type | tuple[type, ...]) -> str:
-    if isinstance(tipo, tuple):
-        return "|".join(t.__name__ for t in tipo)
-    return tipo.__name__
-
-
-def validar_catalogo(ruta: Path = RUTA_CATALOGO) -> tuple[bool, list[str]]:
-    errores: list[str] = []
-
-    if not ruta.exists():
-        return False, [f"No existe el archivo: {ruta}"]
-
-    raw = ruta.read_bytes()
-    if raw.startswith(b"\xef\xbb\xbf"):
-        errores.append("El archivo tiene UTF-8 BOM; debe guardarse en UTF-8 sin BOM.")
-
-    try:
-        texto = raw.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        return False, [f"Error de decodificación UTF-8: {exc}"]
-
-    try:
-        data = json.loads(texto)
-    except json.JSONDecodeError as exc:
-        return False, [f"JSON inválido: {exc}"]
-
-    if not isinstance(data, list) or len(data) == 0:
-        return False, ["La raíz debe ser una lista JSON no vacía."]
-
-    llaves_base: set[str] | None = None
-    tipos_base: dict[str, type | tuple[type, ...]] = {}
-
-    for idx, item in enumerate(data):
-        if not isinstance(item, dict):
-            errores.append(f"Elemento [{idx}] no es un objeto JSON.")
-            continue
-
-        llaves_actuales = set(item.keys())
-        if llaves_base is None:
-            llaves_base = llaves_actuales
-            faltantes_req = CAMPOS_REQUERIDOS - llaves_base
-            if faltantes_req:
-                errores.append(f"Faltan campos requeridos: {sorted(faltantes_req)}")
-            for k, v in item.items():
-                if v is None:
-                    continue
-                if isinstance(v, bool):
-                    tipos_base[k] = bool
-                elif isinstance(v, (int, float)) and k in {"precio", "stock", "existencias"}:
-                    tipos_base[k] = (int, float)
-                else:
-                    tipos_base[k] = type(v)
-        else:
-            if llaves_actuales != llaves_base:
-                diff_faltan = sorted(llaves_base - llaves_actuales)
-                diff_sobran = sorted(llaves_actuales - llaves_base)
-                errores.append(
-                    f"Elemento [{idx}] llaves distintas: faltan={diff_faltan}, sobran={diff_sobran}"
-                )
-
-        for k, v in item.items():
-            if v is None:
-                continue
-            if isinstance(v, bool):
-                tipo_actual: type | tuple[type, ...] = bool
-            elif isinstance(v, (int, float)) and k in {"precio", "stock", "existencias"}:
-                tipo_actual = (int, float)
-            else:
-                tipo_actual = type(v)
-
-            esperado = tipos_base.get(k)
-            if esperado is None:
-                continue
-
-            compatible = (
-                tipo_actual == esperado
-                or (
-                    isinstance(esperado, tuple)
-                    and (
-                        tipo_actual in esperado
-                        or (
-                            isinstance(tipo_actual, tuple)
-                            and set(tipo_actual).issubset(set(esperado))
-                        )
-                    )
-                )
-                or (
-                    esperado in (int, float)
-                    and tipo_actual in (int, float)
-                )
-            )
-            if not compatible:
-                errores.append(
-                    f"Elemento [{idx}] campo '{k}' tipo {_nombre_tipo(tipo_actual)} != {_nombre_tipo(esperado)}"
-                )
-
-        sku = item.get("sku")
-        if not isinstance(sku, str) or not sku.strip():
-            errores.append(f"Elemento [{idx}] 'sku' debe ser texto no vacío.")
-
-    return len(errores) == 0, errores
-
+def pick_sku(item: dict) -> str:
+    lowered = {k.lower(): v for k, v in item.items()}
+    for key in ("sku_unico", "sku"):
+        val = lowered.get(key)
+        if val is not None and str(val).strip():
+            return str(val).strip()
+    return ""
 
 def main() -> int:
-    ok, errores = validar_catalogo()
-    if ok:
-        print(f"OK: {RUTA_CATALOGO} válido (UTF-8 sin BOM, llaves y tipos uniformes).")
-        return 0
-    print("ERROR de validación:")
-    for err in errores:
-        print(f" - {err}")
-    return 1
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("docs/catalogo.json")
+    if not target.exists():
+        print(f"ERROR: no existe {target}")
+        return 1
 
+    data = json.loads(target.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, list) or not data:
+        print("ERROR: el catalogo debe ser una lista no vacia")
+        return 1
+
+    seen = set()
+    errors = []
+
+    for i, item in enumerate(data, start=1):
+        if not isinstance(item, dict):
+            errors.append(f"Fila {i}: no es un objeto valido")
+            continue
+
+        lowered = {k.lower(): v for k, v in item.items()}
+        leaked = sorted(set(lowered.keys()) & FORBIDDEN_KEYS)
+        if leaked:
+            errors.append(f"Fila {i}: columnas internas prohibidas -> {', '.join(leaked)}")
+
+        sku = pick_sku(item)
+        if not sku:
+            errors.append(f"Fila {i}: falta sku_unico / sku")
+        elif sku in seen:
+            errors.append(f"Fila {i}: sku duplicado -> {sku}")
+        else:
+            seen.add(sku)
+
+        precio = lowered.get("precio")
+        try:
+            if float(precio) <= 0:
+                errors.append(f"Fila {i} ({sku}): precio debe ser mayor a 0")
+        except (TypeError, ValueError):
+            errors.append(f"Fila {i} ({sku}): precio invalido -> {precio}")
+
+        talla = lowered.get("talla_mexico_[cm]", lowered.get("talla"))
+        if talla is None or str(talla).strip() == "":
+            errors.append(f"Fila {i} ({sku}): falta talla_mexico_[cm]")
+
+    if errors:
+        print(f"FALLO ({len(errors)} problema(s)):")
+        for e in errors:
+            print(f"  - {e}")
+        return 1
+
+    print(f"OK: {len(data)} SKUs validados en {target}")
+    return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
