@@ -111,3 +111,4 @@ icardooh51/pyme-whatsapp).
 
   - 2026-12-22: Limpieza de Pedidos/Inventario y prueba real de clic a WhatsApp OK. Creados scripts/validar_catalogo.py y scripts/generar_catalogo.py (UTF-8 sin BOM); regenerado docs/catalogo.json (13 SKUs, exit 0). Push a origin/main en 9bbd00d. Pendiente ubicar/consolidar prueba_test_001.py.
   
+  2026-12-22: Catálogo 13 SKUs únicos sin BOM ni columnas internas; index.html con talla_mexico_[cm] (3cc4b62). PED-001 vencido con liberarVencidos y stock restaurado en los 13 SKUs. Re-prueba OK -> PED-002 (0001_NOVA_TR_ADIDAS_PLT-NG_275, $300, ESCALAR_ENVIO, 200).2026-12-22: PED-001 -> VENCIDO; PED-002 -> CANCELADO (cliente no acepto el envio).
