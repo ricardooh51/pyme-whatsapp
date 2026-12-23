@@ -12,7 +12,11 @@ COLUMNAS_INTERNAS = {
     "reservado",
     "stock_fisico",
     "stock fisico",
+    "stock reservado",
+    "stock_reservado",
     "disponible",
+    "stock disponible",
+    "stock_disponible",
     "costo",
     "proveedor",
     "notas",
@@ -20,6 +24,10 @@ COLUMNAS_INTERNAS = {
 }
 
 CAMPOS_NUMERICOS = {"precio", "stock", "existencias"}
+
+
+def _normalizar_clave(nombre: str) -> str:
+    return "_".join(nombre.strip().lower().split())
 
 
 def _parsear_valor(clave: str, valor: str) -> object:
@@ -49,22 +57,28 @@ def generar_catalogo(ruta_csv: Path = RUTA_CSV, ruta_salida: Path = RUTA_SALIDA)
             return 1
 
         columnas_publicas = [
-            col.strip()
+            col
             for col in reader.fieldnames
-            if col and col.strip().lower() not in COLUMNAS_INTERNAS
+            if col and _normalizar_clave(col) not in COLUMNAS_INTERNAS
         ]
 
         filas: list[dict[str, object]] = []
         for row in reader:
             item: dict[str, object] = {}
             for col in columnas_publicas:
-                clave = col.lower()
-                raw_val = row.get(col) or row.get(clave) or ""
+                clave = _normalizar_clave(col)
+                raw_val = row.get(col) or ""
                 item[clave] = _parsear_valor(clave, raw_val)
-            sku = str(item.get("sku") or item.get("sku_unico") or "").strip()
-            if not sku:
+
+            sku_unico = str(item.get("sku_unico") or "").strip()
+            sku_base = str(item.get("sku") or "").strip()
+            sku_final = sku_unico or sku_base
+            if not sku_final:
                 continue
-            item["sku"] = sku
+
+            if sku_base and sku_base != sku_final:
+                item["sku_base"] = sku_base
+            item["sku"] = sku_final
             item.pop("sku_unico", None)
             filas.append(item)
 
