@@ -108,3 +108,6 @@ icardooh51/pyme-whatsapp).
   - Expiración/liberación: stock de `0001_NOVA_TR_ADIDAS_PLT-NG_275` restaurado.
   - Re-reserva: `PED-002` (`ESCALAR_ENVIO`, `PENDIENTE`, vencimiento +2h).
   - Catálogo ampliado (`22c4a29`): `docs/catalogo.json` con `0001_NOVA_TR_ADIDAS_PLT-NG_275` y `0001_NOVA_TR_ADIDAS_PLT-NG_270` (esquema homogéneo, UTF-8 sin BOM).
+
+  - 2026-12-22: Limpieza de Pedidos/Inventario y prueba real de clic a WhatsApp OK. Creados scripts/validar_catalogo.py y scripts/generar_catalogo.py (UTF-8 sin BOM); regenerado docs/catalogo.json (13 SKUs, exit 0). Push a origin/main en 9bbd00d. Pendiente ubicar/consolidar prueba_test_001.py.
+  
